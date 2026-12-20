@@ -10,12 +10,21 @@ body{background:#0E1A1A;color:#fff;line-height:1.6}
 a{text-decoration:none}
 .container{max-width:1100px;margin:auto;padding:0 20px}
 .nav{background:#0E1A1A;padding:12px 0;position:sticky;top:0;z-index:30;border-bottom:1px solid #2a3a3a}
-.nav-inner{display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
 .logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
 .logo b{font-size:19px}
 .logo span{display:block;font-size:11px;color:#FF6B35}
-.nav-right{display:flex;align-items:center;gap:10px}
+/* TOP SEARCH BAR - IN MIDDLE OF NAV */
+.top-search{flex:1;max-width:480px;position:relative}
+.top-search input{width:100%;padding:11px 42px 11px 16px;border-radius:30px;border:1px solid #333;background:#162626;color:#fff;outline:none;font-size:14px}
+.top-search input:focus{border-color:#FF6B35;background:#1E2F2F}
+.top-search .icon{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.top-results{position:absolute;top:48px;left:0;right:0;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;max-height:320px;overflow-y:auto}
+.top-results .s-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;border-bottom:1px solid #eee}
+.top-results .s-item:hover{background:#FFF0E8}
+.top-results .s-item b{font-size:14px}.top-results .s-item small{color:#666}.top-results .s-item .pr{color:#FF6B35;font-weight:900}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .btn{background:#FF6B35;color:#fff;padding:11px 20px;border-radius:30px;font-weight:800;display:inline-block;border:none;cursor:pointer}
 .btn-green{background:#25D366;color:#fff;padding:11px 20px;border-radius:30px;font-weight:800;display:inline-block}
 .btn-white{background:#fff;color:#111;padding:11px 20px;border-radius:30px;font-weight:800;display:inline-block;border:none;cursor:pointer}
@@ -42,7 +51,6 @@ a{text-decoration:none}
 .prod h1{font-size:28px}.prod p{color:#ccc;font-size:14px;margin:8px 0}
 .stars{color:#FFC107;font-size:18px}
 .review{background:#0E1A1A;border-radius:12px;padding:14px;margin-top:10px}
-/* DRAWERS */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50}
 .drawer{display:none;position:fixed;top:0;right:0;width:92%;max-width:380px;height:100%;background:#fff;color:#111;z-index:60;padding:22px;overflow-y:auto}
 .drawer h2{color:#111;font-size:22px}
@@ -51,25 +59,32 @@ a{text-decoration:none}
 .search-box input{flex:1;padding:12px 14px;border:2px solid #FF6B35;border-radius:30px;outline:none;font-size:14px}
 .search-results{max-height:240px;overflow-y:auto}
 .search-item{display:flex;justify-content:space-between;align-items:center;background:#F5F5F5;border-radius:12px;padding:11px 12px;margin-top:8px;cursor:pointer}
-.search-item b{font-size:14px}.search-item small{color:#666}.search-item .pr{color:#FF6B35;font-weight:900}
 .cat-link{display:flex;justify-content:space-between;align-items:center;background:#F5F5F5;border-radius:14px;padding:16px;margin-top:12px;cursor:pointer;border:1px solid #eee}
 .cat-link b{font-size:16px}.cat-link small{color:#666;display:block}.cat-link span{font-size:20px}
-.cat-link:hover{background:#FFF0E8;border-color:#FF6B35}
 .cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:11px 0}
 .qty-btn{background:#eee;border:none;width:28px;height:28px;border-radius:50%;font-weight:900;cursor:pointer}
 .checkout-box{margin-top:15px;background:#FFF8F0;border:1px dashed #FF6B35;border-radius:12px;padding:13px;text-align:center}
 .how{background:#F5F5F5;color:#111;border-radius:16px;padding:20px;text-align:center}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}.step{background:#fff;border-radius:12px;padding:14px}
 footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:13px}
-@media(max-width:700px){.prod{grid-template-columns:1fr}.hero h1{font-size:28px}}
+@media(max-width:750px){.prod{grid-template-columns:1fr}.hero h1{font-size:28px}.top-search{order:3;max-width:100%;flex-basis:100%}.nav-inner{flex-wrap:wrap}.logo span{display:none}}
 </style>
 </head>
 <body>
 
+<!-- NAV WITH TOP SEARCH BAR -->
 <div class="nav"><div class="container nav-inner">
 <div class="logo" onclick="showPage('home')"><img src="logo.jpg"><div><b>SOKHULU</b><span>PERFUMES • smell fresh for less</span></div></div>
+
+<!-- 🔍 TOP SEARCH BAR - IN THE CIRCLED SPACE -->
+<div class="top-search">
+<input id="topSearchInput" type="text" placeholder="🔍 Search perfume... e.g. Perfume 2, rose, oud" oninput="doTopSearch(this.value)" onfocus="doTopSearch(this.value)">
+<span class="icon"></span>
+<div id="topResults" class="top-results"></div>
+</div>
+
 <div class="nav-right">
 <button class="catalog-btn" onclick="openCatalogDrawer()">☰ Catalog</button>
-<button class="cart-btn" onclick="openCart()"> Cart (<span id="cartCount">0</span>) - R<span id="cartTotalTop">0</span></button>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>) - R<span id="cartTotalTop">0</span></button>
 </div></div></div>
 
 <div id="home" class="page active"><div class="container">
@@ -79,7 +94,6 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <div class="section"><div class="how"><h2 style="color:#111">Why Sokhulu?</h2><div class="steps"><div class="step"><b> Long Lasting</b><br>8-12 hours on skin</div><div class="step"><b> Smell Fresh For Less</b><br>Luxury smell, affordable price</div><div class="step"><b> Fast Delivery</b><br>Collect or deliver in Gauteng</div></div></div></div>
 </div></div>
 
-<!-- OUR OWN MADE PERFUMES CATALOG -->
 <div id="catalog" class="page"><div class="container"><div class="section">
 <div class="cat-banner"><h2>Our Own Made Perfumes Catalog</h2><p>Handmade by Sokhulu. All our own perfumes in one place. Tap any perfume to view description, reviews & recommendations.</p></div>
 <div class="grid" id="allGrid"></div>
@@ -110,33 +124,25 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <div class="container" style="text-align:center;padding:20px"><h2>Questions?</h2><p style="color:#aaa;margin:6px 0 12px">WhatsApp us — we reply fast.</p><a class="btn-green" href="https://wa.me/27649568297">WhatsApp Us</a></div>
 <footer>© 2026 Sokhulu Perfumes • Smell Fresh For Less • Website by Goshen Website Builder</footer>
 
-<!-- CATALOG DRAWER WITH SEARCH -->
+<!-- CATALOG DRAWER -->
 <div class="overlay" id="catOverlay" onclick="closeCatalogDrawer()"></div>
 <div class="drawer" id="catDrawer">
 <button class="close" onclick="closeCatalogDrawer()">✕</button>
 <h2> Catalog</h2>
 <p style="color:#666;font-size:13px">Search or choose a category.</p>
-
-<div class="search-box">
-<input id="searchInput" type="text" placeholder=" Search perfume... e.g. Perfume 2, floral, oud" oninput="doSearch(this.value)">
-</div>
+<div class="search-box"><input id="searchInput" type="text" placeholder=" Search perfume..." oninput="doSearch(this.value)"></div>
 <div id="searchResults" class="search-results"></div>
-<p id="searchHint" style="font-size:12px;color:#888;margin-top:6px">Try: Perfume 1, rose, woody, citrus...</p>
-
 <div class="cat-link" onclick="goToCatalog('catalog')"><div><b> Our Own Made Perfumes Catalog</b><small>All our handmade perfumes</small></div><span>→</span></div>
 <div class="cat-link" onclick="goToCatalog('forhim')"><div><b> For Him Page</b><small>Bold, woody & strong</small></div><span>→</span></div>
 <div class="cat-link" onclick="goToCatalog('forher')"><div><b> For Her Page</b><small>Floral, sweet & soft</small></div><span>→</span></div>
 <div class="cat-link" onclick="goToCatalog('unisex')"><div><b> Unisex Page</b><small>Fresh & clean for everyone</small></div><span>→</span></div>
 <div class="cat-link" onclick="goToCatalog('home')"><div><b> Signature of the Month</b><small>Best-sellers this month</small></div><span>→</span></div>
-
-<div style="margin-top:20px;background:#0E1A1A;color:#fff;border-radius:12px;padding:16px;text-align:center">
-<b>Need help choosing?</b><br><small style="color:#ccc">WhatsApp us for recommendations</small><br><a class="btn-green" href="https://wa.me/27649568297" style="margin-top:10px">WhatsApp Us</a>
-</div>
+<div style="margin-top:20px;background:#0E1A1A;color:#fff;border-radius:12px;padding:16px;text-align:center"><b>Need help choosing?</b><br><small style="color:#ccc">WhatsApp us for recommendations</small><br><a class="btn-green" href="https://wa.me/27649568297" style="margin-top:10px">WhatsApp Us</a></div>
 </div>
 
 <!-- CART DRAWER -->
 <div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
-<div class="drawer" id="cartDrawer"><button class="close" onclick="closeCart()">✕</button><h2> Your Cart</h2><div id="cartItems"></div><div style="margin-top:14px;font-weight:900;font-size:18px">Total: R<span id="cartTotal">0</span></div>
+<div class="drawer" id="cartDrawer"><button class="close" onclick="closeCart()">✕</button><h2>🛒 Your Cart</h2><div id="cartItems"></div><div style="margin-top:14px;font-weight:900;font-size:18px">Total: R<span id="cartTotal">0</span></div>
 <div class="checkout-box"><b> Secure Checkout</b><br><small>Payment link goes here.<br>Client to connect Yoco / PayFast.</small><br><br><button class="btn" style="width:100%;opacity:.6" onclick="alert('Demo: Connect Yoco / PayFast payment link here')">Pay Now With Card →</button></div>
 <a class="btn-green" id="waOrder" href="#" style="width:100%;text-align:center;margin-top:12px;display:block">Order This Cart on WhatsApp →</a>
 <button onclick="closeCart()" style="width:100%;margin-top:10px;padding:10px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer">Continue Shopping</button></div>
@@ -162,16 +168,29 @@ function render(){
 function showPage(id){if(id!=='product') lastPage=id;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 function goBack(){showPage(lastPage);}
 function goToCatalog(page){closeCatalogDrawer();showPage(page);}
-function openCatalogDrawer(){document.getElementById('catOverlay').style.display='block';document.getElementById('catDrawer').style.display='block';document.getElementById('searchInput').value='';document.getElementById('searchResults').innerHTML='';}
+function openCatalogDrawer(){document.getElementById('catOverlay').style.display='block';document.getElementById('catDrawer').style.display='block';}
 function closeCatalogDrawer(){document.getElementById('catOverlay').style.display='none';document.getElementById('catDrawer').style.display='none';}
+// TOP SEARCH BAR - in nav
+function doTopSearch(q){
+  let box=document.getElementById('topResults');
+  q=q.toLowerCase().trim();
+  if(!q){box.style.display='none';box.innerHTML='';return;}
+  let found=PRODUCTS.filter(p=>(p.name+' '+p.desc+' '+p.notes+' '+p.tag+' '+p.cat).toLowerCase().includes(q));
+  if(found.length===0){box.style.display='block';box.innerHTML='<div style="padding:14px;font-size:13px;color:#888">No perfume found for "'+q+'". Try another name.</div>';return;}
+  box.style.display='block';
+  box.innerHTML=found.map(p=>`<div class="s-item" onclick="selectTopResult(${p.id})"><div>${p.emoji} <b>${p.name}</b><br><small>${p.tag} • ${p.notes.split('•')[0]}</small></div><div class="pr">R${p.price} →</div></div>`).join('');
+}
+function selectTopResult(id){document.getElementById('topResults').style.display='none';document.getElementById('topSearchInput').value='';openProduct(id);}
+// DRAWER SEARCH
 function doSearch(q){
   q=q.toLowerCase().trim();
   let box=document.getElementById('searchResults');
   if(!q){box.innerHTML='';return;}
   let found=PRODUCTS.filter(p=>(p.name+' '+p.desc+' '+p.notes+' '+p.tag+' '+p.cat).toLowerCase().includes(q));
-  if(found.length===0){box.innerHTML='<p style="font-size:13px;color:#888;padding:8px 0">No perfume found for "'+q+'". Try another name.</p>';return;}
-  box.innerHTML=found.map(p=>`<div class="search-item" onclick="closeCatalogDrawer();openProduct(${p.id})"><div>${p.emoji} <b>${p.name}</b><br><small>${p.tag}</small></div><div class="pr">R${p.price} →</div></div>`).join('');
+  if(found.length===0){box.innerHTML='<p style="font-size:13px;color:#888;padding:8px 0">No perfume found.</p>';return;}
+  box.innerHTML=found.map(p=>`<div class="search-item" onclick="closeCatalogDrawer();openProduct(${p.id})"><div>${p.emoji} <b>${p.name}</b><br><small>${p.tag}</small></div><div style="color:#FF6B35;font-weight:900">R${p.price} →</div></div>`).join('');
 }
+document.addEventListener('click',function(e){if(!e.target.closest('.top-search')){document.getElementById('topResults').style.display='none';}});
 function openProduct(id){
   let p=PRODUCTS.find(x=>x.id===id);
   let rec=PRODUCTS.filter(x=>x.id!==id && x.cat===p.cat).concat(PRODUCTS.filter(x=>x.id!==id && x.cat!==p.cat)).slice(0,3);
