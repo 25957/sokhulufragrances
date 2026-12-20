@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sokhulu Perfumes | Smell Fresh For Less</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#0E1A1A;color:#fff;line-height:1.6}
+a{text-decoration:none}
+.container{max-width:1100px;margin:auto;padding:0 20px}
+.nav{background:#0E1A1A;padding:12px 0;position:sticky;top:0;z-index:30;border-bottom:1px solid #2a3a3a}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.logo b{font-size:19px}
+.logo span{display:block;font-size:11px;color:#FF6B35}
+.nav-links{display:flex;align-items:center;gap:14px}
+.nav-links a{color:#fff;font-size:14px}
+.btn{background:#FF6B35;color:#fff;padding:11px 20px;border-radius:30px;font-weight:800;display:inline-block;border:none;cursor:pointer}
+.btn-green{background:#25D366;color:#fff;padding:11px 20px;border-radius:30px;font-weight:800;display:inline-block}
+.btn-white{background:#fff;color:#111;padding:11px 20px;border-radius:30px;font-weight:800;display:inline-block;border:none;cursor:pointer}
+.cart-btn{background:#fff;color:#111;padding:9px 15px;border-radius:30px;font-weight:800;cursor:pointer;border:none}
+.page{display:none}.page.active{display:block}
+.hero{padding:35px 0;text-align:center}
+.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #FF6B35}
+.hero h1{font-size:36px;margin:10px 0 5px}.hero h1 span{color:#FF6B35}
+.hero p{color:#ccc;max-width:560px;margin:0 auto 18px}
+.section{padding:30px 0}.section h2{text-align:center;font-size:27px;margin-bottom:6px}.section p.sub{text-align:center;color:#aaa;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#162626;border-radius:16px;padding:16px;text-align:center;border:1px solid #2a3a3a;cursor:pointer}
+.card-img{height:130px;background:#0E1A1A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:55px;margin-bottom:10px}
+.card h3{font-size:18px}.card p{color:#aaa;font-size:13px;margin:5px 0}
+.price{font-size:19px;font-weight:900;color:#FF6B35;margin:8px 0}
+.badge{display:inline-block;background:#FF6B35;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px}
+.badge-gold{background:#FFC107;color:#111}
+.card .btn{width:100%;padding:10px}
+.view-link{color:#FF6B35;font-size:13px;font-weight:700;display:block;margin-top:8px}
+.filter{text-align:center;margin-bottom:18px}.filter button{background:#1E2F2F;color:#fff;border:1px solid #333;padding:9px 16px;border-radius:30px;margin:4px;cursor:pointer}.filter button.active{background:#FF6B35}
+/* PRODUCT PAGE */
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:#162626;border-radius:16px;padding:22px}
+.prod-img{height:300px;background:#0E1A1A;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:100px}
+.prod h1{font-size:28px}.prod p{color:#ccc;font-size:14px;margin:8px 0}
+.stars{color:#FFC107;font-size:18px}
+.review{background:#0E1A1A;border-radius:12px;padding:14px;margin-top:10px}.review b{font-size:14px}.review p{font-size:13px}
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50}
+.cart-drawer{display:none;position:fixed;top:0;right:0;width:92%;max-width:400px;height:100%;background:#fff;color:#111;z-index:60;padding:20px;overflow-y:auto}
+.cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:11px 0}
+.qty-btn{background:#eee;border:none;width:28px;height:28px;border-radius:50%;font-weight:900;cursor:pointer}
+.checkout-box{margin-top:15px;background:#FFF8F0;border:1px dashed #FF6B35;border-radius:12px;padding:13px;text-align:center}
+.how{background:#F5F5F5;color:#111;border-radius:16px;padding:20px;text-align:center}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}.step{background:#fff;border-radius:12px;padding:14px}
+footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:13px}
+@media(max-width:700px){.prod{grid-template-columns:1fr}.hero h1{font-size:28px}.nav-links a.hide-m{display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV - Catalog on TOP RIGHT -->
+<div class="nav"><div class="container nav-inner">
+<div class="logo" onclick="showPage('home')"><img src="logo.jpg"><div><b>SOKHULU</b><span>PERFUMES • smell fresh for less</span></div></div>
+<div class="nav-links">
+<a class="hide-m" href="#" onclick="showPage('home');return false">Home</a>
+<a href="#" onclick="showPage('catalog');return false">Our Catalog</a>
+<a class="hide-m" href="#" onclick="showPage('forhim');return false">For Him</a>
+<a class="hide-m" href="#" onclick="showPage('forher');return false">For Her</a>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>) - R<span id="cartTotalTop">0</span></button>
+</div></div></div>
+
+<!-- PAGE 1 : HOME - SIGNATURE OF THE MONTH -->
+<div id="home" class="page active"><div class="container">
+<div class="hero"><img src="logo.jpg"><h1>Smell Fresh <span>For Less</span></h1><p>Premium perfumes that last all day, without the premium price.</p><button class="btn" onclick="showPage('catalog')">Shop Our Catalog →</button></div>
+
+<div class="section"><h2> Signature Perfumes of the Month</h2><p class="sub">Our best-sellers this month — loved by our customers in Randburg & beyond.</p>
+<div class="grid" id="signatureGrid"></div></div>
+
+<div class="section"><div class="how"><h2 style="color:#111">Why Sokhulu?</h2><div class="steps"><div class="step"><b> Long Lasting</b><br>8-12 hours on skin</div><div class="step"><b> Smell Fresh For Less</b><br>Luxury smell, affordable price</div><div class="step"><b> Fast Delivery</b><br>Collect or deliver in Gauteng</div></div></div></div>
+</div></div>
+
+<!-- PAGE 2 : CATALOG -->
+<div id="catalog" class="page"><div class="container"><div class="section">
+<h2>Our Catalog</h2><p class="sub">Tap any perfume to view description, reviews & recommendations.</p>
+<div class="filter"><button class="active" onclick="showPage('catalog')">All</button><button onclick="showPage('forhim')">For Him</button><button onclick="showPage('forher')">For Her</button></div>
+<div class="grid" id="allGrid"></div>
+</div></div></div>
+
+<!-- PAGE : FOR HIM -->
+<div id="forhim" class="page"><div class="container"><div class="section">
+<h2>For Him 🕺</h2><p class="sub">Bold, woody & strong — perfumes made for men.</p>
+<div class="grid" id="himGrid"></div>
+</div></div></div>
+
+<!-- PAGE : FOR HER -->
+<div id="forher" class="page"><div class="container"><div class="section">
+<h2>For Her </h2><p class="sub">Floral, sweet & soft — perfumes made for women.</p>
+<div class="grid" id="herGrid"></div>
+</div></div></div>
+
+<!-- PAGE : PRODUCT DETAIL -->
+<div id="product" class="page"><div class="container"><div class="section">
+<button class="btn-white" onclick="goBack()">← Back</button>
+<div id="productDetail" style="margin-top:15px"></div>
+<h2 style="margin-top:25px">You May Also Like</h2>
+<div class="grid" id="recGrid" style="margin-top:12px"></div>
+</div></div></div>
+
+<div class="container" style="text-align:center;padding:20px"><h2>Questions?</h2><p style="color:#aaa;margin:6px 0 12px">WhatsApp us — we reply fast.</p><a class="btn-green" href="https://wa.me/27649568297">WhatsApp Us</a></div>
+<footer>© 2026 Sokhulu Perfumes • Smell Fresh For Less • Website by Goshen Website Builder</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="drawer"><h2>🛒 Your Cart</h2><div id="cartItems"></div><div style="margin-top:14px;font-weight:900;font-size:18px">Total: R<span id="cartTotal">0</span></div>
+<div class="checkout-box"><b> Secure Checkout</b><br><small>Payment link goes here.<br>Client to connect Yoco / PayFast.</small><br><br><button class="btn" style="width:100%;opacity:.6" onclick="alert('Demo: Connect Yoco / PayFast payment link here')">Pay Now With Card →</button></div>
+<a class="btn-green" id="waOrder" href="#" style="width:100%;text-align:center;margin-top:12px;display:block">Order This Cart on WhatsApp →</a>
+<button onclick="closeCart()" style="width:100%;margin-top:10px;padding:10px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer">Continue Shopping</button></div>
+
+<script>
+// --- DATA: Change names/prices/descriptions here when client gives real list ---
+const PRODUCTS=[
+{id:1,name:"Perfume 1",cat:"women",emoji:"🌸",price:350,tag:"SIGNATURE • FOR HER",desc:"A soft floral scent that stays fresh all day. Perfect for work, church and everyday wear. Light, clean and elegant.",notes:"Top: Jasmine • Heart: Rose • Base: Vanilla",reviews:[{n:"Thandi M.",t:"Smells so expensive! I got compliments the whole day. ⭐⭐⭐⭐⭐"},{n:"Zanele K.",t:"Lasts from morning to evening. My favourite now."}]},
+{id:2,name:"Perfume 2",cat:"men",emoji:"🔥",price:350,tag:"SIGNATURE • FOR HIM",desc:"A bold woody scent for confident men. Strong at first, smooth after. Perfect for evenings, dates and special occasions.",notes:"Top: Bergamot • Heart: Cedarwood • Base: Musk",reviews:[{n:"Sipho D.",t:"This one is fire. People keep asking what I'm wearing."},{n:"Kabelo T.",t:"Strong and long lasting. Worth every rand."}]},
+{id:3,name:"Perfume 3",cat:"unisex",emoji:"✨",price:350,tag:"SIGNATURE • UNISEX",desc:"Fresh and clean unisex scent. Loved by both men and women. Perfect if you want something light but noticeable.",notes:"Top: Citrus • Heart: Lavender • Base: Amber",reviews:[{n:"Naledi P.",t:"Me and my boyfriend share this one! So fresh."}]},
+{id:4,name:"Perfume 4",cat:"women",emoji:"🌹",price:350,tag:"FOR HER",desc:"Sweet rose scent with a warm finish. Romantic and feminine. Great for dates and weekends.",notes:"Top: Rose • Heart: Peony • Base: Caramel",reviews:[{n:"Ayesha S.",t:"Sweet but not too strong. I love it!"}]},
+{id:5,name:"Perfume 5",cat:"men",emoji:"💪",price:350,tag:"FOR HIM",desc:"Deep and powerful. For the man who wants to be noticed when he walks in. Long lasting on clothes.",notes:"Top: Black Pepper • Heart: Leather • Base: Oud",reviews:[{n:"Bongani L.",t:"Very strong, one spray is enough. Lasts 2 days on jacket."}]},
+{id:6,name:"Perfume 6",cat:"unisex",emoji:"🍋",price:350,tag:"UNISEX",desc:"Citrus fresh — perfect for summer and daily use. Clean, energetic and youthful.",notes:"Top: Lemon • Heart: Orange • Base: White Musk",reviews:[{n:"Lerato M.",t:"Perfect for everyday. Fresh and light."}]},
+];
+let lastPage='home';
+function cardHTML(p){return `<div class="card"><div onclick="openProduct(${p.id})"><div class="card-img">${p.emoji}</div><span class="badge">${p.tag}</span><h3>${p.name}</h3><p>${p.notes.split('•')[0]}</p><div class="price">R${p.price}</div><span class="view-link">View Details →</span></div><button class="btn" onclick="addToCart('${p.name}',${p.price})">Add To Cart +</button></div>`}
+function render(){
+  document.getElementById('signatureGrid').innerHTML=PRODUCTS.slice(0,3).map(cardHTML).join('');
+  document.getElementById('allGrid').innerHTML=PRODUCTS.map(cardHTML).join('');
+  document.getElementById('himGrid').innerHTML=PRODUCTS.filter(p=>p.cat==='men').map(cardHTML).join('');
+  document.getElementById('herGrid').innerHTML=PRODUCTS.filter(p=>p.cat==='women').map(cardHTML).join('');
+}
+function showPage(id){lastPage=id;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function goBack(){showPage(lastPage==='product'?'catalog':lastPage);}
+function openProduct(id){
+  let p=PRODUCTS.find(x=>x.id===id);
+  let rec=PRODUCTS.filter(x=>x.id!==id && x.cat===p.cat).concat(PRODUCTS.filter(x=>x.id!==id && x.cat!==p.cat)).slice(0,3);
+  document.getElementById('productDetail').innerHTML=`
+  <div class="prod"><div class="prod-img">${p.emoji}</div><div>
+  <span class="badge badge-gold">⭐ SIGNATURE</span> <span class="badge">${p.tag}</span>
+  <h1>${p.name}</h1><div class="stars">⭐⭐⭐⭐⭐ 4.9 (32 reviews)</div>
+  <p><b>Price:</b> <span style="color:#FF6B35;font-size:22px;font-weight:900">R${p.price}</span> • 50ml</p>
+  <p>${p.desc}</p><p><b>Notes:</b> ${p.notes}</p>
+  <p> Long Lasting 8-12 Hours<br> 50ml Bottle<br> Delivery Available</p>
+  <button class="btn" onclick="addToCart('${p.name}',${p.price})" style="margin-top:10px">Add To Cart +</button>
+  <a class="btn-green" href="https://wa.me/27649568297?text=Hi%20Sokhulu,%20I%20want%20${encodeURIComponent(p.name)}" style="margin-left:8px">WhatsApp Order</a>
+  <h3 style="margin-top:20px"> Customer Reviews</h3>
+  ${p.reviews.map(r=>`<div class="review"><b>${r.n} ⭐⭐⭐⭐⭐</b><p>${r.t}</p></div>`).join('')}
+  <p style="font-size:12px;color:#aaa;margin-top:8px">* Demo reviews — real reviews will be added from customers.</p>
+  </div></div>`;
+  document.getElementById('recGrid').innerHTML=rec.map(cardHTML).join('');
+  showPage('product');
+}
+// CART
+let cart={};
+function addToCart(name,price){if(!cart[name])cart[name]={price,qty:0};cart[name].qty++;updateCart();openCart();}
+function changeQty(name,d){cart[name].qty+=d;if(cart[name].qty<=0)delete cart[name];updateCart();}
+function updateCart(){let c=0,t=0,html='',wa='Hi Sokhulu Perfumes, I want to order:%0A%0A';for(let n in cart){let it=cart[n];c+=it.qty;t+=it.qty*it.price;html+=`<div class="cart-item"><div><b>${n}</b><br><small>R${it.price}</small></div><div><button class="qty-btn" onclick="changeQty('${n}',-1)">-</button> ${it.qty} <button class="qty-btn" onclick="changeQty('${n}',1)">+</button><br><b>R${it.qty*it.price}</b></div></div>`;wa+=`${it.qty} x ${n} - R${it.qty*it.price}%0A`;}if(c===0)html='<p style="padding:15px 0;color:#888">Cart is empty.</p>';document.getElementById('cartItems').innerHTML=html;document.getElementById('cartCount').innerText=c;document.getElementById('cartTotal').innerText=t;document.getElementById('cartTotalTop').innerText=t;document.getElementById('waOrder').href="https://wa.me/27649568297?text="+wa+`%0ATotal: R${t}`;}
+function openCart(){document.getElementById('overlay').style.display='block';document.getElementById('drawer').style.display='block';}
+function closeCart(){document.getElementById('overlay').style.display='none';document.getElementById('drawer').style.display='none';}
+render();updateCart();
+</script>
+</body>
+</html>
