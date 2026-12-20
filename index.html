@@ -77,8 +77,8 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <div class="nav"><div class="container nav-inner">
 <div class="logo" onclick="showPage('home')"><img src="logo.jpg"><div><b>SOKHULU</b><span>PERFUMES • smell fresh for less</span></div></div>
 <div class="top-search">
-<input id="topSearchInput" type="text" placeholder="🔍 Search perfume... e.g. Perfume 2, rose, oud" oninput="doTopSearch(this.value)" onfocus="doTopSearch(this.value)">
-<span class="icon">🔍</span>
+<input id="topSearchInput" type="text" placeholder=" Search perfume... e.g. Perfume 2, rose, oud" oninput="doTopSearch(this.value)" onfocus="doTopSearch(this.value)">
+<span class="icon"></span>
 <div id="topResults" class="top-results"></div>
 </div>
 <div class="nav-right">
@@ -89,14 +89,14 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <div id="home" class="page active"><div class="container">
 <div class="hero"><img src="logo.jpg"><h1>Smell Fresh <span>For Less</span></h1><p>Premium perfumes that last all day, without the premium price.</p><button class="btn" onclick="openCatalogDrawer()">Browse Catalog →</button></div>
 
-<div class="section"><h2>🔥 Trending Now</h2><p class="sub">Most ordered this week — everyone is buying these.</p><div class="grid" id="trendHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('trending')">See All Trending →</button></p></div>
+<div class="section"><h2> Trending Now</h2><p class="sub">Most ordered this week — everyone is buying these.</p><div class="grid" id="trendHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('trending')">See All Trending →</button></p></div>
 
-<div class="section"><h2>🆕 New In — Just Arrived</h2><p class="sub">Fresh drops. Be the first to try them.</p><div class="grid" id="newHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('newin')">See All New In →</button></p></div>
+<div class="section"><h2> New In — Just Arrived</h2><p class="sub">Fresh drops. Be the first to try them.</p><div class="grid" id="newHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('newin')">See All New In →</button></p></div>
 
-<div class="section"><h2>💡 Recommended For You</h2><p class="sub">Our picks — best value + best smell combos.</p><div class="grid" id="recHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('recommendations')">See All Recommendations →</button></p></div>
+<div class="section"><h2> Recommended For You</h2><p class="sub">Our picks — best value + best smell combos.</p><div class="grid" id="recHomeGrid"></div><p style="text-align:center;margin-top:14px"><button class="btn-white" onclick="showPage('recommendations')">See All Recommendations →</button></p></div>
 
-<div class="section"><h2>⭐ Signature Perfumes of the Month</h2><p class="sub">Our best-sellers this month.</p><div class="grid" id="signatureGrid"></div></div>
-<div class="section"><div class="how"><h2 style="color:#111">Why Sokhulu?</h2><div class="steps"><div class="step"><b>⏰ Long Lasting</b><br>8-12 hours on skin</div><div class="step"><b>💰 Smell Fresh For Less</b><br>Luxury smell, affordable price</div><div class="step"><b>🚚 Fast Delivery</b><br>Collect or deliver in Gauteng</div></div></div></div>
+<div class="section"><h2> Signature Perfumes of the Month</h2><p class="sub">Our best-sellers this month.</p><div class="grid" id="signatureGrid"></div></div>
+<div class="section"><div class="how"><h2 style="color:#111">Why Sokhulu?</h2><div class="steps"><div class="step"><b> Long Lasting</b><br>8-12 hours on skin</div><div class="step"><b> Smell Fresh For Less</b><br>Luxury smell, affordable price</div><div class="step"><b>🚚 Fast Delivery</b><br>Collect or deliver in Gauteng</div></div></div></div>
 </div></div>
 
 <div id="catalog" class="page"><div class="container"><div class="section">
@@ -104,22 +104,22 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <div class="grid" id="allGrid"></div>
 </div></div></div>
 
-<div id="forhim" class="page"><div class="container"><div class="section"><h2>For Him 🕺</h2><p class="sub">Bold, woody & strong.</p><div class="grid" id="himGrid"></div></div></div></div>
-<div id="forher" class="page"><div class="container"><div class="section"><h2>For Her 💃</h2><p class="sub">Floral, sweet & soft.</p><div class="grid" id="herGrid"></div></div></div></div>
-<div id="unisex" class="page"><div class="container"><div class="section"><h2>Unisex ✨</h2><p class="sub">Fresh & clean — for everyone.</p><div class="grid" id="unisexGrid"></div></div></div></div>
+<div id="forhim" class="page"><div class="container"><div class="section"><h2>For Him </h2><p class="sub">Bold, woody & strong.</p><div class="grid" id="himGrid"></div></div></div></div>
+<div id="forher" class="page"><div class="container"><div class="section"><h2>For Her </h2><p class="sub">Floral, sweet & soft.</p><div class="grid" id="herGrid"></div></div></div></div>
+<div id="unisex" class="page"><div class="container"><div class="section"><h2>Unisex </h2><p class="sub">Fresh & clean — for everyone.</p><div class="grid" id="unisexGrid"></div></div></div></div>
 
 <div id="newin" class="page"><div class="container"><div class="section">
-<div class="new-banner"><h2>🆕 New In — Just Arrived</h2><p>Our newest handmade perfumes. Fresh drops, limited stock.</p></div>
+<div class="new-banner"><h2> New In — Just Arrived</h2><p>Our newest handmade perfumes. Fresh drops, limited stock.</p></div>
 <div class="grid" id="newGrid"></div>
 </div></div></div>
 
 <div id="trending" class="page"><div class="container"><div class="section">
-<div class="trend-banner"><h2>🔥 Trending Now</h2><p>Most ordered & most searched this week. Selling fast!</p></div>
+<div class="trend-banner"><h2> Trending Now</h2><p>Most ordered & most searched this week. Selling fast!</p></div>
 <div class="grid" id="trendGrid"></div>
 </div></div></div>
 
 <div id="recommendations" class="page"><div class="container"><div class="section">
-<div class="rec-banner"><h2>💡 Recommended For You</h2><p>Hand-picked by Sokhulu. If you're not sure what to buy, start here.</p><p style="font-size:13px;opacity:.9">⭐ Best for first-time buyers • 🎁 Best for gifts • 💰 Best value</p></div>
+<div class="rec-banner"><h2> Recommended For You</h2><p>Hand-picked by Sokhulu. If you're not sure what to buy, start here.</p><p style="font-size:13px;opacity:.9"> Best for first-time buyers • 🎁 Best for gifts •  Best value</p></div>
 <div class="grid" id="recPageGrid"></div>
 </div></div></div>
 
@@ -137,42 +137,42 @@ footer{background:#071111;padding:18px 0;text-align:center;color:#888;font-size:
 <div class="overlay" id="catOverlay" onclick="closeCatalogDrawer()"></div>
 <div class="drawer" id="catDrawer">
 <button class="close" onclick="closeCatalogDrawer()">✕</button>
-<h2>📖 Catalog</h2>
+<h2> Catalog</h2>
 <p style="color:#666;font-size:13px">Search or choose a category.</p>
 <div class="search-box"><input id="searchInput" type="text" placeholder="🔍 Search perfume..." oninput="doSearch(this.value)"></div>
 <div id="searchResults" class="search-results"></div>
-<div class="cat-link" onclick="goToCatalog('trending')" style="background:#FFE8E8;border-color:#FF3B30"><div><b>🔥 Trending</b><small>Most ordered this week</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('recommendations')" style="background:#F0EBFF;border-color:#7C4DFF"><div><b>💡 Recommendations</b><small>Our picks for you</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('newin')" style="background:#E8FDF0;border-color:#25D366"><div><b>🆕 New In</b><small>Just arrived — fresh drops</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('catalog')"><div><b>🌸 Our Own Made Perfumes Catalog</b><small>All our handmade perfumes</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('forhim')"><div><b>🕺 For Him Page</b><small>Bold, woody & strong</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('forher')"><div><b>💃 For Her Page</b><small>Floral, sweet & soft</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('unisex')"><div><b>✨ Unisex Page</b><small>Fresh & clean for everyone</small></div><span>→</span></div>
-<div class="cat-link" onclick="goToCatalog('home')"><div><b>⭐ Signature of the Month</b><small>Best-sellers this month</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('trending')" style="background:#FFE8E8;border-color:#FF3B30"><div><b> Trending</b><small>Most ordered this week</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('recommendations')" style="background:#F0EBFF;border-color:#7C4DFF"><div><b> Recommendations</b><small>Our picks for you</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('newin')" style="background:#E8FDF0;border-color:#25D366"><div><b> New In</b><small>Just arrived — fresh drops</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('catalog')"><div><b> Our Own Made Perfumes Catalog</b><small>All our handmade perfumes</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('forhim')"><div><b> For Him Page</b><small>Bold, woody & strong</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('forher')"><div><b> For Her Page</b><small>Floral, sweet & soft</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('unisex')"><div><b> Unisex Page</b><small>Fresh & clean for everyone</small></div><span>→</span></div>
+<div class="cat-link" onclick="goToCatalog('home')"><div><b> Signature of the Month</b><small>Best-sellers this month</small></div><span>→</span></div>
 <div style="margin-top:20px;background:#0E1A1A;color:#fff;border-radius:12px;padding:16px;text-align:center"><b>Need help choosing?</b><br><small style="color:#ccc">WhatsApp us for recommendations</small><br><a class="btn-green" href="https://wa.me/27649568297" style="margin-top:10px">WhatsApp Us</a></div>
 </div>
 
 <!-- CART DRAWER -->
 <div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
 <div class="drawer" id="cartDrawer"><button class="close" onclick="closeCart()">✕</button><h2>🛒 Your Cart</h2><div id="cartItems"></div><div style="margin-top:14px;font-weight:900;font-size:18px">Total: R<span id="cartTotal">0</span></div>
-<div class="checkout-box"><b>🔒 Secure Checkout</b><br><small>Payment link goes here.<br>Client to connect Yoco / PayFast.</small><br><br><button class="btn" style="width:100%;opacity:.6" onclick="alert('Demo: Connect Yoco / PayFast payment link here')">Pay Now With Card →</button></div>
+<div class="checkout-box"><b> Secure Checkout</b><br><small>Payment link goes here.<br>Client to connect Yoco / PayFast.</small><br><br><button class="btn" style="width:100%;opacity:.6" onclick="alert('Demo: Connect Yoco / PayFast payment link here')">Pay Now With Card →</button></div>
 <a class="btn-green" id="waOrder" href="#" style="width:100%;text-align:center;margin-top:12px;display:block">Order This Cart on WhatsApp →</a>
 <button onclick="closeCart()" style="width:100%;margin-top:10px;padding:10px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer">Continue Shopping</button></div>
 
 <script>
 const PRODUCTS=[
-{id:1,name:"Perfume 1",cat:"women",emoji:"🌸",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING • FOR HER",desc:"A soft floral scent that stays fresh all day. Perfect for work, church and everyday wear. Light, clean and elegant.",notes:"Top: Jasmine • Heart: Rose • Base: Vanilla",reviews:[{n:"Thandi M.",t:"Smells so expensive! I got compliments the whole day."},{n:"Zanele K.",t:"Lasts from morning to evening. My favourite now."}]},
-{id:2,name:"Perfume 2",cat:"men",emoji:"🔥",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING • FOR HIM",desc:"A bold woody scent for confident men. Strong at first, smooth after. Perfect for evenings, dates and special occasions.",notes:"Top: Bergamot • Heart: Cedarwood • Base: Musk",reviews:[{n:"Sipho D.",t:"This one is fire. People keep asking what I'm wearing."},{n:"Kabelo T.",t:"Strong and long lasting. Worth every rand."}]},
-{id:3,name:"Perfume 3",cat:"unisex",emoji:"✨",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED • UNISEX",desc:"Fresh and clean unisex scent. Loved by both men and women. Perfect if you want something light but noticeable.",notes:"Top: Citrus • Heart: Lavender • Base: Amber",reviews:[{n:"Naledi P.",t:"Me and my boyfriend share this one! So fresh."}]},
-{id:4,name:"Perfume 4",cat:"women",emoji:"🌹",price:350,isNew:true,isTrending:false,isRec:false,tag:"FOR HER • NEW",desc:"NEW IN — Sweet rose scent with a warm finish. Romantic and feminine. Great for dates and weekends.",notes:"Top: Rose • Heart: Peony • Base: Caramel",reviews:[{n:"Ayesha S.",t:"Sweet but not too strong. I love it!"}]},
-{id:5,name:"Perfume 5",cat:"men",emoji:"💪",price:350,isNew:true,isTrending:true,isRec:false,tag:"FOR HIM • NEW • TRENDING",desc:"NEW + TRENDING — Deep and powerful. For the man who wants to be noticed when he walks in. Long lasting on clothes.",notes:"Top: Black Pepper • Heart: Leather • Base: Oud",reviews:[{n:"Bongani L.",t:"Very strong, one spray is enough. Lasts 2 days on jacket."}]},
-{id:6,name:"Perfume 6",cat:"unisex",emoji:"🍋",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED • UNISEX",desc:"Citrus fresh — perfect for summer and daily use. Clean, energetic and youthful.",notes:"Top: Lemon • Heart: Orange • Base: White Musk",reviews:[{n:"Lerato M.",t:"Perfect for everyday. Fresh and light."}]},
+{id:1,name:"Perfume 1",cat:"women",emoji:"Demo1",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING • FOR HER",desc:"A soft floral scent that stays fresh all day. Perfect for work, church and everyday wear. Light, clean and elegant.",notes:"Top: Jasmine • Heart: Rose • Base: Vanilla",reviews:[{n:"Thandi M.",t:"Smells so expensive! I got compliments the whole day."},{n:"Zanele K.",t:"Lasts from morning to evening. My favourite now."}]},
+{id:2,name:"Perfume 2",cat:"men",emoji:"Demo2",price:350,isNew:false,isTrending:true,isRec:true,tag:"TRENDING • FOR HIM",desc:"A bold woody scent for confident men. Strong at first, smooth after. Perfect for evenings, dates and special occasions.",notes:"Top: Bergamot • Heart: Cedarwood • Base: Musk",reviews:[{n:"Sipho D.",t:"This one is fire. People keep asking what I'm wearing."},{n:"Kabelo T.",t:"Strong and long lasting. Worth every rand."}]},
+{id:3,name:"Perfume 3",cat:"unisex",emoji:"Demo3",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED • UNISEX",desc:"Fresh and clean unisex scent. Loved by both men and women. Perfect if you want something light but noticeable.",notes:"Top: Citrus • Heart: Lavender • Base: Amber",reviews:[{n:"Naledi P.",t:"Me and my boyfriend share this one! So fresh."}]},
+{id:4,name:"Perfume 4",cat:"women",emoji:"Demo4",price:350,isNew:true,isTrending:false,isRec:false,tag:"FOR HER • NEW",desc:"NEW IN — Sweet rose scent with a warm finish. Romantic and feminine. Great for dates and weekends.",notes:"Top: Rose • Heart: Peony • Base: Caramel",reviews:[{n:"Ayesha S.",t:"Sweet but not too strong. I love it!"}]},
+{id:5,name:"Perfume 5",cat:"men",emoji:"Demo5",price:350,isNew:true,isTrending:true,isRec:false,tag:"FOR HIM • NEW • TRENDING",desc:"NEW + TRENDING — Deep and powerful. For the man who wants to be noticed when he walks in. Long lasting on clothes.",notes:"Top: Black Pepper • Heart: Leather • Base: Oud",reviews:[{n:"Bongani L.",t:"Very strong, one spray is enough. Lasts 2 days on jacket."}]},
+{id:6,name:"Perfume 6",cat:"unisex",emoji:"Demo6",price:350,isNew:false,isTrending:false,isRec:true,tag:"RECOMMENDED • UNISEX",desc:"Citrus fresh — perfect for summer and daily use. Clean, energetic and youthful.",notes:"Top: Lemon • Heart: Orange • Base: White Musk",reviews:[{n:"Lerato M.",t:"Perfect for everyday. Fresh and light."}]},
 ];
 let lastPage='home';
 function badgeHTML(p){
-  if(p.isTrending) return '<span class="badge badge-trend">🔥 TRENDING</span>';
-  if(p.isNew) return '<span class="badge badge-new">🆕 NEW</span>';
-  if(p.isRec) return '<span class="badge badge-rec">💡 RECOMMENDED</span>';
+  if(p.isTrending) return '<span class="badge badge-trend"> TRENDING</span>';
+  if(p.isNew) return '<span class="badge badge-new"> NEW</span>';
+  if(p.isRec) return '<span class="badge badge-rec"> RECOMMENDED</span>';
   return '';
 }
 function cardHTML(p){return `<div class="card"><div onclick="openProduct(${p.id})">${badgeHTML(p)}<div class="card-img">${p.emoji}</div><span class="badge">${p.tag}</span><h3>${p.name}</h3><p>${p.notes.split('•')[0]}</p><div class="price">R${p.price}</div><span class="view-link">View Details →</span></div><button class="btn" onclick="addToCart('${p.name}',${p.price})">Add To Cart +</button></div>`}
@@ -218,14 +218,14 @@ function openProduct(id){
   let rec=PRODUCTS.filter(x=>x.id!==id && x.cat===p.cat).concat(PRODUCTS.filter(x=>x.id!==id && x.cat!==p.cat)).slice(0,3);
   document.getElementById('productDetail').innerHTML=`
   <div class="prod"><div class="prod-img">${p.emoji}</div><div>
-  ${p.isTrending?'<span class="badge" style="background:#FF3B30">🔥 TRENDING</span> ':''}${p.isNew?'<span class="badge" style="background:#25D366">🆕 NEW</span> ':''}${p.isRec?'<span class="badge" style="background:#7C4DFF">💡 RECOMMENDED</span> ':''}<span class="badge">${p.tag}</span>
+  ${p.isTrending?'<span class="badge" style="background:#FF3B30"> TRENDING</span> ':''}${p.isNew?'<span class="badge" style="background:#25D366"> NEW</span> ':''}${p.isRec?'<span class="badge" style="background:#7C4DFF"> RECOMMENDED</span> ':''}<span class="badge">${p.tag}</span>
   <h1>${p.name}</h1><div class="stars">⭐⭐⭐⭐⭐ 4.9 (32 reviews)</div>
   <p><b>Price:</b> <span style="color:#FF6B35;font-size:22px;font-weight:900">R${p.price}</span> • 50ml</p>
   <p>${p.desc}</p><p><b>Notes:</b> ${p.notes}</p>
-  <p>✅ Long Lasting 8-12 Hours<br>✅ 50ml Bottle<br>✅ Delivery Available</p>
+  <p> Long Lasting 8-12 Hours<br> 50ml Bottle<br> Delivery Available</p>
   <button class="btn" onclick="addToCart('${p.name}',${p.price})" style="margin-top:10px">Add To Cart +</button>
   <a class="btn-green" href="https://wa.me/27649568297?text=Hi%20Sokhulu,%20I%20want%20${encodeURIComponent(p.name)}" style="margin-left:8px">WhatsApp Order</a>
-  <h3 style="margin-top:20px">💬 Customer Reviews</h3>
+  <h3 style="margin-top:20px"> Customer Reviews</h3>
   ${p.reviews.map(r=>`<div class="review"><b>${r.n} ⭐⭐⭐⭐⭐</b><p>${r.t}</p></div>`).join('')}
   <p style="font-size:12px;color:#aaa;margin-top:8px">* Demo reviews — real reviews will be added from customers.</p>
   </div></div>`;
